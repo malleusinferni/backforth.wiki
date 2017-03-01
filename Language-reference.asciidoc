@@ -1,0 +1,62 @@
+== Types
+
+Backforth is dynamically typed and performs runtime type checking. All values are one of the following:
+
+integer::
+A signed 32-bit integer.
+
+string::
+An arbitrary-sized string allocated on the heap, containing UTF-8 text.
+
+list::
+An arbitrary-sized array allocated on the heap. Executable code is stored in this form.
+
+atom::
+A name for a bound value.
+
+== Language builtins
+
+if::
+`( test:integer then:( -- ) else:( -- ) -- )` +
+If `test` is nonzero, evaluates `then`; otherwise, evaluates `else`.
+
+try::
+`( body:( -- ) catch:( err:string -- ) -- )` +
+Evaluates `body`. If an error is raised during the evaluation of `body`, the error is placed on the stack as a string and `catch` is evaluated in the context in which the evaluation of `try` originally occurred.
+
+eval::
+`( body:( -- ) -- )` +
+Evaluates `body`.
+
+loop::
+`( body:( -- ) -- )` +
+Evaluates `body` repeatedly, in an infinite loop.
+
+view::
+`( -- values:list )` +
+Copies the current contents of the stack into a list and places it on the stack.
+
+len::
+`( -- i:integer )` +
+Places the size of the stack on the stack.
+
+parse::
+`( source:string -- target:list )` +
+Parses a string and places the resulting executable code on the stack. Throws an error if the string is not valid Backforth source code.
+
+echo::
+`( value -- )` +
+Converts `value` to a string and prints it to stdout, followed by a newline.
+
+prompt::
+`( output -- input:string )` +
+Converts `output` to a string, prints it to stdout, and reads one line of `input` from stdin.
+
+flatten::
+`( sep values -- output:string )` +
+Converts the contents of `values` to strings and intersperses them with the result of converting `sep` to a string. If `values` is not a list, it will first be enclosed in one.
+
+concat::
+`( lhs rhs -- output:string )` +
+Converts `lhs` and `rhs` to strings and outputs the result of combining them.
+
